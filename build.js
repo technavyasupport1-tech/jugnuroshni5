@@ -37,8 +37,10 @@ const T = (v, d) => (v === undefined || v === null || v === '' ? d : v);
 const LOGO = T(S.logo, '/images/brand/juro-logo.png');
 const catHref = (slug) => `/products/${slug}/`;
 const prodHref = (p) => `/products/${p.category}/${p.slug}/`;
-const CAT_COLORS = { 'lighting-housings': '#e8950f', 'electrical-housings': '#7b5cff', 'turned-components': '#2c55c4', 'sheet-metal-components': '#0f9fb1', 'press-tools': '#e4572e', 'elevator-components': '#2f80ed', 'fabrication-job-work': '#f2711c' };
+const CAT_COLORS = { 'lighting-components': '#e8950f', 'steel-components': '#2c55c4', 'lighting-housings': '#e8950f', 'electrical-housings': '#7b5cff', 'turned-components': '#2c55c4', 'sheet-metal-components': '#0f9fb1', 'press-tools': '#e4572e', 'elevator-components': '#2f80ed', 'fabrication-job-work': '#f2711c' };
 const catColor = (slug) => CAT_COLORS[slug] || '#2c55c4';
+const GROUPS = Object.fromEntries((PROD.categories || []).flatMap((c) => (c.groups || []).map((g) => [g.slug, g])));
+const groupTitle = (p) => (GROUPS[p.group] || {}).title || '';
 const enquireHref = (title) => `/contact/?product=${encodeURIComponent(title)}#enquiry`;
 
 function srcset(src) {
@@ -73,6 +75,8 @@ const CAT_ICONS = {
 };
 CAT_ICONS['lighting-housings'] = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a13 13 0 0 0-8 23.3V33h16v-5.7A13 13 0 0 0 24 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 38h14M19 43h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 12v8M20 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 CAT_ICONS['electrical-housings'] = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 22v4M20 22v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="29" y="18" width="7" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+CAT_ICONS['lighting-components'] = CAT_ICONS['lighting-housings'];
+CAT_ICONS['steel-components'] = CAT_ICONS['turned-components'];
 const catIcon = (slug) => CAT_ICONS[slug] || ICONS.gear;
 
 const NAV = [
@@ -388,7 +392,7 @@ function productCard(p, i) {
     <article class="pcard reveal" style="--d:${(i % 4) * 60}ms; --c:${catColor(p.category)}" data-cat="${esc(p.category)}">
       <a class="pcard-img" href="${href}" aria-label="${esc(p.name)} — details">${visual(p.image, p.name, p.category)}<span class="pcard-view">View details</span></a>
       <div class="pcard-body">
-        ${c.slug ? `<a class="pcard-cat" href="${catHref(c.slug)}">${esc(c.title)}</a>` : ''}
+        ${c.slug ? `<a class="pcard-cat" href="${catHref(c.slug)}${p.group ? '#' + esc(p.group) : ''}">${esc(groupTitle(p) || c.title)}</a>` : ''}
         <h3><a href="${href}">${esc(p.name)}</a></h3>
         <p>${esc(p.description)}</p>
         <div class="pcard-actions">
@@ -405,7 +409,7 @@ function productPage(p) {
   const thumbs = gal.length > 1 ? `<ul class="pd-thumbs">${gal.map((g, k) => `<li><button type="button" class="pd-thumb${k === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="Show image ${k + 1}"><img src="${esc(g)}" alt="" loading="lazy"></button></li>`).join('')}</ul>` : '';
   const specs = (p.specs || []).filter((s) => s && s.label);
   const quick = specs.slice(0, 3);
-  const related = (PROD.products || []).filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
+  const related = (PROD.products || []).filter((x) => x.category === p.category && x.slug !== p.slug).sort((a, z) => (z.group === p.group) - (a.group === p.group)).slice(0, 4);
   const body = `
 <section class="pd-top" style="--c:${catColor(p.category)}">
   <div class="pd-blob" aria-hidden="true"></div>
@@ -504,28 +508,37 @@ function enquiryPanel() {
 }
 
 function categoryCards(exclude) {
-  return CATS.filter((c) => c.slug !== exclude).map((c, i) => `
-    <a class="ccard reveal" style="--d:${i * 60}ms; --c:${catColor(c.slug)}" href="${catHref(c.slug)}">
-      <span class="ccard-ic">${catIcon(c.slug)}</span>
-      <span class="ccard-txt"><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></span>
-      <span class="ccard-go" aria-hidden="true">${ICONS.arrow}</span>
-    </a>`).join('');
+  return CATS.filter((c) => c.slug !== exclude).map((c, i) => {
+    const n = (PROD.products || []).filter((p) => p.category === c.slug).length;
+    const groups = (c.groups || []).map((g) => `<li><a href="${catHref(c.slug)}#${esc(g.slug)}">${esc(g.title)}</a></li>`).join('');
+    return `
+    <article class="bigcat reveal" style="--d:${i * 80}ms; --c:${catColor(c.slug)}">
+      <a class="bigcat-img" href="${catHref(c.slug)}" aria-label="${esc(c.title)}">${visual(c.image, c.title, c.slug, true)}</a>
+      <div class="bigcat-body">
+        <p class="bigcat-tag"><span class="cat-ic">${catIcon(c.slug)}</span>${n} products</p>
+        <h3><a href="${catHref(c.slug)}">${esc(c.title)}</a></h3>
+        <p>${esc(c.summary)}</p>
+        ${groups ? `<ul class="bigcat-groups">${groups}</ul>` : ''}
+        <a class="btn btn-primary" href="${catHref(c.slug)}">View all ${esc(c.title.toLowerCase())}${ICONS.arrow}</a>
+      </div>
+    </article>`;
+  }).join('');
 }
 
 function productsPage() {
   const feats = PROD.features.map((f, i) => `<li class="reveal" style="--d:${i * 80}ms">${ICONS.check}<span>${esc(f)}</span></li>`).join('');
   const body = `
 ${pageHero({ title: PROD.heading, intro: PROD.intro, image: PROD.bannerImage, crumb: 'Products' })}
+<section class="section cats-sec">
+  <div class="wrap">
+    ${sectionHead(T(PROD.categoriesEyebrow, 'Categories'), PROD.categoriesHeading, T(PROD.categoriesText, ''))}
+    <div class="bigcats">${categoryCards()}</div>
+  </div>
+</section>
 <section class="section products-sec">
   <div class="wrap">
     ${sectionHead(T(PROD.gridEyebrow, 'Catalogue'), PROD.gridHeading, PROD.gridText)}
     ${productCatalogue()}
-  </div>
-</section>
-<section class="section cats-sec">
-  <div class="wrap">
-    ${sectionHead(T(PROD.categoriesEyebrow, 'Categories'), PROD.categoriesHeading, T(PROD.categoriesText, ''))}
-    <div class="ccards ccards-5">${categoryCards()}</div>
   </div>
 </section>
 <section class="section feats-band"><div class="wrap">
@@ -541,6 +554,28 @@ function categoryPage(s) {
   const galHtml = gal.length > 1 ? `<ul class="gallery">${gal.map((g, gi) => `<li><button type="button" data-lb="${esc(g)}" data-cap="${esc(s.title)} — image ${gi + 1}" aria-label="Enlarge ${esc(s.title)} image ${gi + 1}"><img src="${esc(g)}" alt="${esc(s.title)} — example ${gi + 1}" loading="lazy" decoding="async"></button></li>`).join('')}</ul>` : '';
   const prods = (PROD.products || []).filter((p) => p.category === s.slug);
   const inds = (s.industries || []).filter(Boolean);
+  const groups = (s.groups || []).map((g) => ({ ...g, prods: prods.filter((p) => p.group === g.slug) })).filter((g) => g.prods.length || g.description);
+  const ungrouped = prods.filter((p) => !groups.some((g) => g.slug === p.group));
+  const jump = groups.length > 1 ? `<nav class="grp-jump reveal" aria-label="Jump to a product group">${groups.map((g) => `<a href="#${esc(g.slug)}">${esc(g.title)} <span>${g.prods.length}</span></a>`).join('')}</nav>` : '';
+  const groupSecs = groups.map((g, gi) => `
+<section class="section grp-sec${gi % 2 ? '' : ' tint'}" id="${esc(g.slug)}">
+  <div class="wrap grp">
+    <div class="grp-txt reveal">
+      <p class="eyebrow">${esc(s.title)}</p>
+      <h2>${esc(g.title)}</h2>
+      ${g.summary ? `<p class="grp-lead">${esc(g.summary)}</p>` : ''}
+      ${paras(g.description)}
+      ${(g.items || []).length ? `<h3 class="mini-h">Range includes</h3><ul class="chips">${g.items.map((it) => `<li>${ICONS.check}${esc(it)}</li>`).join('')}</ul>` : ''}
+      ${(g.industries || []).length ? `<h3 class="mini-h">Industries served</h3><ul class="chips chips-plain">${g.industries.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>` : ''}
+      <div class="btn-row">
+        <a class="btn btn-primary" href="${enquireHref(s.title)}" data-enquire="${esc(s.title)}" data-note="${esc(g.title)}">Enquire Now${ICONS.arrow}</a>
+      </div>
+    </div>
+    <div class="grp-prods">
+      <div class="pgrid pgrid-2">${g.prods.map((p, i) => productCard(p, i)).join('')}</div>
+    </div>
+  </div>
+</section>`).join('');
   const body = `
 ${pageHero({ title: s.title, intro: s.summary, image: s.bannerImage || PROD.bannerImage, crumb: s.title, parent: { href: '/products/', label: 'Products' } })}
 <section class="section">
@@ -550,10 +585,9 @@ ${pageHero({ title: s.title, intro: s.summary, image: s.bannerImage || PROD.bann
       ${galHtml}</div>
     </div>
     <div class="cat-txt reveal">
-      <p class="cat-tag"><span class="cat-ic">${catIcon(s.slug)}</span>${esc(s.category)}</p>
+      <p class="cat-tag"><span class="cat-ic">${catIcon(s.slug)}</span>${prods.length} products</p>
       <h2>Overview</h2>
       ${paras(s.description)}
-      ${(s.items || []).length ? `<h3 class="mini-h">Range includes</h3><ul class="chips">${s.items.map((it) => `<li>${ICONS.check}${esc(it)}</li>`).join('')}</ul>` : ''}
       ${inds.length ? `<h3 class="mini-h">Industries served</h3><ul class="chips chips-plain">${inds.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>` : ''}
       <div class="btn-row">
         <a class="btn btn-primary" href="${enquireHref(s.title)}" data-enquire="${esc(s.title)}">Enquire Now${ICONS.arrow}</a>
@@ -561,22 +595,25 @@ ${pageHero({ title: s.title, intro: s.summary, image: s.bannerImage || PROD.bann
       </div>
     </div>
   </div>
+  <div class="wrap">${jump}</div>
 </section>
-${prods.length ? `<section class="section products-sec"><div class="wrap">
-  ${sectionHead('Examples', `${s.title} we make`, 'Typical parts from this category. We also manufacture to your own drawing.')}
-  <div class="pgrid pgrid-fit">${prods.map((p, i) => productCard(p, i)).join('')}</div>
+${groupSecs}
+${ungrouped.length ? `<section class="section products-sec"><div class="wrap">
+  ${sectionHead('More', `More ${s.title.toLowerCase()}`)}
+  <div class="pgrid pgrid-fit">${ungrouped.map((p, i) => productCard(p, i)).join('')}</div>
 </div></section>` : ''}
 <section class="section">
   <div class="wrap">
-    ${sectionHead('More products', 'Other categories')}
-    <div class="ccards ccards-4">${categoryCards(s.slug)}</div>
+    ${sectionHead('Also from JURO', 'Our other product category')}
+    <div class="bigcats bigcats-one">${categoryCards(s.slug)}</div>
   </div>
 </section>`;
   const url = catHref(s.slug);
   const ld = [{ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: 'Products', item: SITE + '/products/' },
-    { '@type': 'ListItem', position: 3, name: s.title, item: SITE + url }] }];
+    { '@type': 'ListItem', position: 3, name: s.title, item: SITE + url }] },
+  { '@type': 'ItemList', name: s.title, itemListElement: prods.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE + prodHref(p) })) }];
   return layout({ key: 'products', title: `${s.title} | ${S.brandName} — ${S.companyName}`, description: T(s.seoDescription, s.summary), urlPath: url, ogImage: s.bannerImage, body, ld });
 }
 
@@ -596,12 +633,29 @@ function infrastructurePage() {
   const facts = (I.facts || []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('');
   const checks = (I.qualityChecks || []).map((c, i) => `<li class="reveal" style="--d:${i * 60}ms">${ICONS.check}<span>${esc(c)}</span></li>`).join('');
   const proc = HOME.process.map((p, i) => `<li class="reveal" style="--d:${i * 90}ms"><span class="step-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('');
+  const DEF_GAL = [
+    { image: '/images/products/turned-components-1.jpg', caption: 'Turned pins and studs' },
+    { image: '/images/products/turned-components-2.jpg', caption: 'Bushes and turned fittings' },
+    { image: '/images/products/sheet-metal-brackets.jpg', caption: 'Formed covers' },
+    { image: '/images/products/sheet-metal-bracket-2.jpg', caption: 'Mounting brackets' },
+    { image: '/images/products/sheet-metal-clamps.jpg', caption: 'Pressed clamps' },
+    { image: '/images/products/sheet-metal-cup.jpg', caption: 'Pressed cups' },
+    { image: '/images/products/sheet-metal-disc.jpg', caption: 'Punched discs' },
+  ];
+  const gal = ((I.gallery || []).filter((g) => g && g.image).length ? I.gallery : DEF_GAL).filter((g) => g && g.image);
+  const galHtml = gal.map((g, k) => `<li class="igal-item reveal" style="--d:${(k % 4) * 60}ms"><button type="button" data-lb="${esc(g.image)}" data-cap="${esc(g.caption || '')}" aria-label="Enlarge: ${esc(g.caption || 'photo')}"><img src="${esc(g.image)}" alt="${esc(g.caption || 'Work produced at JURO')}" loading="lazy" decoding="async"></button>${g.caption ? `<span>${esc(g.caption)}</span>` : ''}</li>`).join('');
   const body = `
 ${pageHero({ title: I.heading, intro: I.intro, image: I.bannerImage, crumb: I.heading })}
 <section class="section">
   <div class="wrap">
     ${sectionHead(T(I.capabilitiesEyebrow, ''), I.capabilitiesHeading)}
     <ul class="caps">${caps}</ul>
+  </div>
+</section>
+<section class="section igal-sec">
+  <div class="wrap">
+    ${sectionHead(T(I.galleryEyebrow, 'From our shop floor'), T(I.galleryHeading, 'Parts we make on these machines'), T(I.galleryText, 'A selection of turned and sheet metal parts produced at our works. Click a photo to enlarge it.'))}
+    <ul class="igal">${galHtml}</ul>
   </div>
 </section>
 <section class="section machines-sec" id="machines">

@@ -6,6 +6,63 @@
   NODE_VERSION = "20"
 
 # Clean URLs are generated as folders (/about/ etc). Friendly aliases:
+# Old category pages and product links (before the two-category structure)
+[[redirects]]
+  from = "/products/lighting-housings/*"
+  to = "/products/lighting-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/lighting-housings"
+  to = "/products/lighting-components/"
+  status = 301
+[[redirects]]
+  from = "/products/electrical-housings/*"
+  to = "/products/lighting-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/electrical-housings"
+  to = "/products/lighting-components/"
+  status = 301
+[[redirects]]
+  from = "/products/turned-components/*"
+  to = "/products/steel-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/turned-components"
+  to = "/products/steel-components/"
+  status = 301
+[[redirects]]
+  from = "/products/sheet-metal-components/*"
+  to = "/products/steel-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/sheet-metal-components"
+  to = "/products/steel-components/"
+  status = 301
+[[redirects]]
+  from = "/products/press-tools/*"
+  to = "/products/steel-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/press-tools"
+  to = "/products/steel-components/"
+  status = 301
+[[redirects]]
+  from = "/products/elevator-components/*"
+  to = "/products/steel-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/elevator-components"
+  to = "/products/steel-components/"
+  status = 301
+[[redirects]]
+  from = "/products/fabrication-job-work/*"
+  to = "/products/steel-components/:splat"
+  status = 301
+[[redirects]]
+  from = "/products/fabrication-job-work"
+  to = "/products/steel-components/"
+  status = 301
 [[redirects]]
   from = "/services/*"
   to = "/products/"

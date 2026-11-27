@@ -10,7 +10,8 @@
     {
       "name": "LED Bulb Housing — A67 mm",
       "slug": "led-bulb-housing-a67-mm",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": true,
       "image": "/images/products/lighting/led-bulb-housing-a67.jpg",
       "gallery": [
@@ -68,7 +69,8 @@
     {
       "name": "LED Bulb Housing Range — A Series",
       "slug": "led-bulb-housing-range-a-series",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": true,
       "image": "/images/products/lighting/led-bulb-housing-range.jpg",
       "gallery": [
@@ -124,7 +126,8 @@
     {
       "name": "High-Wattage Bulb Housing — H Series",
       "slug": "high-wattage-bulb-housing-h-series",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": false,
       "image": "/images/products/lighting/high-wattage-bulb-housing.jpg",
       "gallery": [
@@ -165,7 +168,8 @@
     {
       "name": "AC/DC Bulb Housing",
       "slug": "ac-dc-bulb-housing",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": false,
       "image": "/images/products/lighting/acdc-bulb-housing.jpg",
       "gallery": [
@@ -211,7 +215,8 @@
     {
       "name": "Concealed Light Housing",
       "slug": "concealed-light-housing",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": true,
       "image": "/images/products/lighting/concealed-light-housing.jpg",
       "gallery": [
@@ -264,7 +269,8 @@
     {
       "name": "Spot Light Housing — 2W",
       "slug": "spot-light-housing-2w",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": true,
       "image": "/images/products/lighting/spot-light-housing.jpg",
       "gallery": [
@@ -316,7 +322,8 @@
     {
       "name": "Panel Mounting Clip",
       "slug": "panel-mounting-clip",
-      "category": "lighting-housings",
+      "category": "lighting-components",
+      "group": "lighting-housings",
       "featured": false,
       "image": "/images/products/lighting/panel-mounting-clip.jpg",
       "gallery": [
@@ -360,7 +367,8 @@
     {
       "name": "Extension Board Housings",
       "slug": "extension-board-housings",
-      "category": "electrical-housings",
+      "category": "lighting-components",
+      "group": "electrical-housings",
       "featured": true,
       "image": "/images/products/lighting/extension-board-4-socket.jpg",
       "gallery": [
@@ -405,7 +413,8 @@
     {
       "name": "16A Socket-with-Switch Box Housing",
       "slug": "16a-socket-with-switch-box-housing",
-      "category": "electrical-housings",
+      "category": "lighting-components",
+      "group": "electrical-housings",
       "featured": false,
       "image": "/images/products/lighting/combined-box-16a.jpg",
       "gallery": [
@@ -449,7 +458,8 @@
     {
       "name": "Precision Turned Pins & Studs",
       "slug": "precision-turned-pins-studs",
-      "category": "turned-components",
+      "category": "steel-components",
+      "group": "turned-components",
       "featured": true,
       "image": "/images/products/turned-components-1.jpg",
       "gallery": [
@@ -465,7 +475,8 @@
     {
       "name": "Bushes, Spacers & Turned Fittings",
       "slug": "bushes-spacers-turned-fittings",
-      "category": "turned-components",
+      "category": "steel-components",
+      "group": "turned-components",
       "featured": true,
       "image": "/images/products/turned-components-2.jpg",
       "gallery": [
@@ -481,7 +492,8 @@
     {
       "name": "Formed Covers & Housings",
       "slug": "formed-covers-housings",
-      "category": "sheet-metal-components",
+      "category": "steel-components",
+      "group": "sheet-metal-components",
       "featured": true,
       "image": "/images/products/sheet-metal-brackets.jpg",
       "gallery": [
@@ -497,7 +509,8 @@
     {
       "name": "Mounting Brackets",
       "slug": "mounting-brackets",
-      "category": "sheet-metal-components",
+      "category": "steel-components",
+      "group": "sheet-metal-components",
       "featured": false,
       "image": "/images/products/sheet-metal-bracket-2.jpg",
       "gallery": [
@@ -513,7 +526,8 @@
     {
       "name": "Pressed Angle Clamps",
       "slug": "pressed-angle-clamps",
-      "category": "sheet-metal-components",
+      "category": "steel-components",
+      "group": "sheet-metal-components",
       "featured": false,
       "image": "/images/products/sheet-metal-clamps.jpg",
       "gallery": [
@@ -529,7 +543,8 @@
     {
       "name": "Pressed Cups",
       "slug": "pressed-cups",
-      "category": "sheet-metal-components",
+      "category": "steel-components",
+      "group": "sheet-metal-components",
       "featured": false,
       "image": "/images/products/sheet-metal-cup.jpg",
       "gallery": [
@@ -545,7 +560,8 @@
     {
       "name": "Punched Discs & Plates",
       "slug": "punched-discs-plates",
-      "category": "sheet-metal-components",
+      "category": "steel-components",
+      "group": "sheet-metal-components",
       "featured": false,
       "image": "/images/products/sheet-metal-disc.jpg",
       "gallery": [
@@ -561,7 +577,8 @@
     {
       "name": "Press Tools",
       "slug": "press-tools",
-      "category": "press-tools",
+      "category": "steel-components",
+      "group": "press-tools",
       "featured": false,
       "image": "",
       "gallery": [],
@@ -575,7 +592,8 @@
     {
       "name": "Elevator Components & Accessories",
       "slug": "elevator-components-accessories",
-      "category": "elevator-components",
+      "category": "steel-components",
+      "group": "elevator-components",
       "featured": false,
       "image": "",
       "gallery": [],
@@ -589,7 +607,8 @@
     {
       "name": "Fabrication & Job Work",
       "slug": "fabrication-job-work",
-      "category": "fabrication-job-work",
+      "category": "steel-components",
+      "group": "fabrication-job-work",
       "featured": false,
       "image": "",
       "gallery": [],
@@ -601,15 +620,14 @@
       "readyCaption": ""
     }
   ],
-  "categoriesHeading": "Product categories in detail",
+  "categoriesHeading": "Our two product categories",
   "categories": [
     {
-      "title": "Lighting Housings & Components",
-      "slug": "lighting-housings",
-      "filterLabel": "Lighting",
-      "category": "Industrial Products",
-      "summary": "Moulded housings, diffusers, cups, rings and clips for LED bulbs, downlights and panels.",
-      "seoDescription": "LED bulb housings (A-series, H-series, AC/DC), concealed light housings, spot light housings and panel mounting clips manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad.",
+      "title": "Lighting Components",
+      "slug": "lighting-components",
+      "filterLabel": "Lighting Components",
+      "summary": "Housings, diffusers, cups, rings and clips for LED bulbs, downlights and panels — plus moulded electrical accessory housings.",
+      "seoDescription": "Lighting components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: LED bulb housings (A-series, H-series, AC/DC), concealed and spot light housings, panel mounting clips, and extension board and socket-box housings.",
       "bannerImage": "/images/products/lighting/concealed-light-housing.jpg",
       "description": "We manufacture housings and components for the lighting industry: LED bulb housings with matching diffusers, cups, rings and plates, concealed and spot light housings, and spring-type panel mounting clips. Parts are produced to the customer's drawing and inspected for outer diameter, inner diameter, height, neck diameter and weight before dispatch.\n\nWe supply the housing and components; our customers assemble the electronics and finished light.",
       "items": [
@@ -619,49 +637,81 @@
         "Plates",
         "Concealed light housings",
         "Spot light housings",
-        "Panel mounting clips"
+        "Panel mounting clips",
+        "Extension board housings",
+        "Socket-with-switch box housings",
+        "Wall-mount back covers"
       ],
       "industries": [
-        "Lighting"
+        "Lighting",
+        "Electrical accessories"
       ],
       "image": "/images/products/lighting/concealed-light-housing.jpg",
       "gallery": [
         "/images/products/lighting/concealed-light-housing.jpg",
         "/images/products/lighting/led-bulb-housing-range.jpg",
         "/images/products/lighting/spot-light-housing.jpg",
-        "/images/products/lighting/panel-mounting-clip.jpg"
-      ]
-    },
-    {
-      "title": "Electrical Accessory Housings",
-      "slug": "electrical-housings",
-      "filterLabel": "Electrical",
-      "category": "Industrial Products",
-      "summary": "Moulded housings for extension boards and modular socket-with-switch boxes.",
-      "seoDescription": "Extension board housings and 16A socket-with-switch box housings manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad.",
-      "bannerImage": "/images/products/lighting/combined-box-16a.jpg",
-      "description": "We manufacture moulded housings for electrical accessories, including multi-socket extension board housings in several designs and 16A socket-with-switch combined box housings. Housings are made to the customer's design and supplied for assembly into the finished product.",
-      "items": [
-        "Extension board housings",
-        "Socket-with-switch box housings",
-        "Wall-mount back covers"
-      ],
-      "industries": [
-        "Electrical accessories"
-      ],
-      "image": "/images/products/lighting/combined-box-16a.jpg",
-      "gallery": [
+        "/images/products/lighting/panel-mounting-clip.jpg",
         "/images/products/lighting/combined-box-16a.jpg",
         "/images/products/lighting/extension-board-4-socket.jpg",
         "/images/products/lighting/extension-board-cube.jpg"
+      ],
+      "groups": [
+        {
+          "title": "Lighting Housings & Components",
+          "slug": "lighting-housings",
+          "summary": "Moulded housings, diffusers, cups, rings and clips for LED bulbs, downlights and panels.",
+          "description": "We manufacture housings and components for the lighting industry: LED bulb housings with matching diffusers, cups, rings and plates, concealed and spot light housings, and spring-type panel mounting clips. Parts are produced to the customer's drawing and inspected for outer diameter, inner diameter, height, neck diameter and weight before dispatch.\n\nWe supply the housing and components; our customers assemble the electronics and finished light.",
+          "items": [
+            "LED bulb housings",
+            "Diffusers",
+            "Cups & rings",
+            "Plates",
+            "Concealed light housings",
+            "Spot light housings",
+            "Panel mounting clips"
+          ],
+          "industries": [
+            "Lighting"
+          ],
+          "image": "/images/products/lighting/concealed-light-housing.jpg",
+          "gallery": [
+            "/images/products/lighting/concealed-light-housing.jpg",
+            "/images/products/lighting/led-bulb-housing-range.jpg",
+            "/images/products/lighting/spot-light-housing.jpg",
+            "/images/products/lighting/panel-mounting-clip.jpg"
+          ]
+        },
+        {
+          "title": "Electrical Accessory Housings",
+          "slug": "electrical-housings",
+          "summary": "Moulded housings for extension boards and modular socket-with-switch boxes.",
+          "description": "We manufacture moulded housings for electrical accessories, including multi-socket extension board housings in several designs and 16A socket-with-switch combined box housings. Housings are made to the customer's design and supplied for assembly into the finished product.",
+          "items": [
+            "Extension board housings",
+            "Socket-with-switch box housings",
+            "Wall-mount back covers"
+          ],
+          "industries": [
+            "Electrical accessories"
+          ],
+          "image": "/images/products/lighting/combined-box-16a.jpg",
+          "gallery": [
+            "/images/products/lighting/combined-box-16a.jpg",
+            "/images/products/lighting/extension-board-4-socket.jpg",
+            "/images/products/lighting/extension-board-cube.jpg"
+          ]
+        }
       ]
     },
     {
-      "title": "Turned Components",
-      "slug": "turned-components",
-      "category": "Industrial Products",
-      "summary": "Precision turned parts for switchgear, lighting, energy meter and automobile industries.",
-      "description": "We manufacture and supply turned components for the switchgear, lighting, energy meter and automobile industries. Our team of qualified professionals machines each part to the customer's drawing, and every component can be customised to specific technical requirements.",
+      "title": "Steel Components",
+      "slug": "steel-components",
+      "filterLabel": "Steel Components",
+      "summary": "Precision turned components, sheet metal parts, press tools, elevator components and fabrication work.",
+      "seoDescription": "Steel components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: precision turned components, sheet metal brackets, covers, clamps and cups, press tools, elevator components and industrial fabrication.",
+      "bannerImage": "/images/hero/hero-sheet-metal.jpg",
+      "description": "We manufacture metal components for the switchgear, lighting, energy meter, automobile and elevator industries: precision turned parts, pressed and formed sheet metal parts, press tools, elevator components and fabricated assemblies. Every part is made to the customer's drawing and checked before dispatch.",
       "items": [
         "Coil rivets",
         "Mini coil rivets",
@@ -673,36 +723,33 @@
         "Spacers",
         "Aluminium auto parts",
         "Brass auto parts",
-        "SS machined components"
-      ],
-      "image": "/images/products/turned-components-1.jpg",
-      "gallery": [
-        "/images/products/turned-components-1.jpg",
-        "/images/products/turned-components-2.jpg"
-      ],
-      "filterLabel": "Turned",
-      "bannerImage": "/images/hero/hero-turned.jpg",
-      "industries": [
-        "Switchgear",
-        "Lighting",
-        "Energy meters",
-        "Automobile"
-      ],
-      "seoDescription": "Turned Components manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad. Precision turned parts for switchgear, lighting, energy meter and automobile industries."
-    },
-    {
-      "title": "Sheet Metal Components",
-      "slug": "sheet-metal-components",
-      "category": "Industrial Products",
-      "summary": "Pressed, punched and formed sheet metal parts, brackets, covers and discs.",
-      "description": "A wide variety of sheet metal components manufactured by experienced professionals and inspected on defined parameters such as reliability, durability and performance, so that defective parts are removed before dispatch.",
-      "items": [
+        "SS machined components",
         "Brackets",
         "Covers & housings",
         "Clamps",
         "Pressed cups",
         "Punched discs & plates",
-        "Custom formed parts"
+        "Custom formed parts",
+        "Blanking tools",
+        "Piercing tools",
+        "Forming / bending tools",
+        "Tool maintenance",
+        "Machined elevator parts",
+        "Sheet metal elevator parts",
+        "Brackets & fixtures",
+        "Custom accessories",
+        "MIG welding",
+        "Arc welding",
+        "Gas cutting",
+        "Machining job work",
+        "Pressing job work"
+      ],
+      "industries": [
+        "Switchgear",
+        "Lighting",
+        "Energy meters",
+        "Automobile",
+        "Elevators"
       ],
       "image": "/images/products/sheet-metal-brackets.jpg",
       "gallery": [
@@ -710,72 +757,113 @@
         "/images/products/sheet-metal-bracket-2.jpg",
         "/images/products/sheet-metal-clamps.jpg",
         "/images/products/sheet-metal-cup.jpg",
-        "/images/products/sheet-metal-disc.jpg"
+        "/images/products/sheet-metal-disc.jpg",
+        "/images/products/turned-components-1.jpg",
+        "/images/products/turned-components-2.jpg"
       ],
-      "filterLabel": "Sheet Metal",
-      "bannerImage": "/images/hero/hero-sheet-metal.jpg",
-      "industries": [],
-      "seoDescription": "Sheet Metal Components manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad. Pressed, punched and formed sheet metal parts, brackets, covers and discs."
-    },
-    {
-      "title": "Press Tools",
-      "slug": "press-tools",
-      "category": "Industrial Products",
-      "summary": "Press tools for blanking, piercing and forming of sheet metal parts.",
-      "description": "We make press tools for sheet metal components and run them on our in-house power presses of 5, 10 and 20 ton capacity. Tools are built to suit the component drawing and production volume.",
-      "items": [
-        "Blanking tools",
-        "Piercing tools",
-        "Forming / bending tools",
-        "Tool maintenance"
-      ],
-      "image": "",
-      "gallery": [],
-      "filterLabel": "Press Tools",
-      "bannerImage": "/images/hero/hero-press-tools.jpg",
-      "industries": [],
-      "seoDescription": "Press Tools manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad. Press tools for blanking, piercing and forming of sheet metal parts."
-    },
-    {
-      "title": "Elevator Components & Accessories",
-      "slug": "elevator-components",
-      "category": "Industrial Products",
-      "summary": "Machined and sheet metal components and accessories for elevator manufacturers.",
-      "description": "We supply elevator components and accessories, including machined and sheet metal parts, made to the specifications of elevator manufacturers.",
-      "items": [
-        "Machined elevator parts",
-        "Sheet metal elevator parts",
-        "Brackets & fixtures",
-        "Custom accessories"
-      ],
-      "image": "",
-      "gallery": [],
-      "filterLabel": "Elevator",
-      "bannerImage": "/images/hero/hero-precision.jpg",
-      "industries": [
-        "Elevators"
-      ],
-      "seoDescription": "Elevator Components & Accessories manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad. Machined and sheet metal components and accessories for elevator manufacturers."
-    },
-    {
-      "title": "Industrial Fabrication & Job Work",
-      "slug": "fabrication-job-work",
-      "category": "Fabrication Services",
-      "summary": "MIG and arc welding, gas cutting and all types of job work.",
-      "description": "Industrial fabrication services delivered as per our customers' varied requirements, supported by MIG welding, arc welding and gas cutting equipment. We also take up all types of machining and pressing job work.",
-      "items": [
-        "MIG welding",
-        "Arc welding",
-        "Gas cutting",
-        "Machining job work",
-        "Pressing job work"
-      ],
-      "image": "",
-      "gallery": [],
-      "filterLabel": "Fabrication",
-      "bannerImage": "/images/hero/hero-sheet-metal.jpg",
-      "industries": [],
-      "seoDescription": "Industrial Fabrication & Job Work manufactured by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad. MIG and arc welding, gas cutting and all types of job work."
+      "groups": [
+        {
+          "title": "Turned Components",
+          "slug": "turned-components",
+          "summary": "Precision turned parts for switchgear, lighting, energy meter and automobile industries.",
+          "description": "We manufacture and supply turned components for the switchgear, lighting, energy meter and automobile industries. Our team of qualified professionals machines each part to the customer's drawing, and every component can be customised to specific technical requirements.",
+          "items": [
+            "Coil rivets",
+            "Mini coil rivets",
+            "Studs",
+            "Anchors",
+            "Bushes",
+            "Cable adjusters",
+            "Square pins",
+            "Spacers",
+            "Aluminium auto parts",
+            "Brass auto parts",
+            "SS machined components"
+          ],
+          "industries": [
+            "Switchgear",
+            "Lighting",
+            "Energy meters",
+            "Automobile"
+          ],
+          "image": "/images/products/turned-components-1.jpg",
+          "gallery": [
+            "/images/products/turned-components-1.jpg",
+            "/images/products/turned-components-2.jpg"
+          ]
+        },
+        {
+          "title": "Sheet Metal Components",
+          "slug": "sheet-metal-components",
+          "summary": "Pressed, punched and formed sheet metal parts, brackets, covers and discs.",
+          "description": "A wide variety of sheet metal components manufactured by experienced professionals and inspected on defined parameters such as reliability, durability and performance, so that defective parts are removed before dispatch.",
+          "items": [
+            "Brackets",
+            "Covers & housings",
+            "Clamps",
+            "Pressed cups",
+            "Punched discs & plates",
+            "Custom formed parts"
+          ],
+          "industries": [],
+          "image": "/images/products/sheet-metal-brackets.jpg",
+          "gallery": [
+            "/images/products/sheet-metal-brackets.jpg",
+            "/images/products/sheet-metal-bracket-2.jpg",
+            "/images/products/sheet-metal-clamps.jpg",
+            "/images/products/sheet-metal-cup.jpg",
+            "/images/products/sheet-metal-disc.jpg"
+          ]
+        },
+        {
+          "title": "Press Tools",
+          "slug": "press-tools",
+          "summary": "Press tools for blanking, piercing and forming of sheet metal parts.",
+          "description": "We make press tools for sheet metal components and run them on our in-house power presses of 5, 10 and 20 ton capacity. Tools are built to suit the component drawing and production volume.",
+          "items": [
+            "Blanking tools",
+            "Piercing tools",
+            "Forming / bending tools",
+            "Tool maintenance"
+          ],
+          "industries": [],
+          "image": "",
+          "gallery": []
+        },
+        {
+          "title": "Elevator Components & Accessories",
+          "slug": "elevator-components",
+          "summary": "Machined and sheet metal components and accessories for elevator manufacturers.",
+          "description": "We supply elevator components and accessories, including machined and sheet metal parts, made to the specifications of elevator manufacturers.",
+          "items": [
+            "Machined elevator parts",
+            "Sheet metal elevator parts",
+            "Brackets & fixtures",
+            "Custom accessories"
+          ],
+          "industries": [
+            "Elevators"
+          ],
+          "image": "",
+          "gallery": []
+        },
+        {
+          "title": "Industrial Fabrication & Job Work",
+          "slug": "fabrication-job-work",
+          "summary": "MIG and arc welding, gas cutting and all types of job work.",
+          "description": "Industrial fabrication services delivered as per our customers' varied requirements, supported by MIG welding, arc welding and gas cutting equipment. We also take up all types of machining and pressing job work.",
+          "items": [
+            "MIG welding",
+            "Arc welding",
+            "Gas cutting",
+            "Machining job work",
+            "Pressing job work"
+          ],
+          "industries": [],
+          "image": "",
+          "gallery": []
+        }
+      ]
     }
   ],
   "featuresHeading": "Features of our range",
@@ -789,5 +877,5 @@
   "categoriesEyebrow": "Categories",
   "featuresEyebrow": "Quality you can rely on",
   "featuresText": "Every component is checked on defined parameters before it leaves our works.",
-  "categoriesText": "Open a category for its full range, photos and enquiry options."
+  "categoriesText": "Everything we make falls under Lighting Components or Steel Components. Open a category to see every product in it."
 }

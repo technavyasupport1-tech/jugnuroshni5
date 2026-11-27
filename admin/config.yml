@@ -171,16 +171,22 @@ collections:
               - { name: name, label: "Product name", widget: string }
               - { name: slug, label: "Page link id (lowercase-with-dashes, e.g. concealed-light-housing)", widget: string, pattern: ['^[a-z0-9-]+$', "Only lowercase letters, numbers and dashes"] }
               - name: category
-                label: "Category"
+                label: "Category (only two)"
                 widget: select
                 options:
-                  - { label: "Lighting Housings & Components", value: "lighting-housings" }
-                  - { label: "Electrical Accessory Housings", value: "electrical-housings" }
-                  - { label: "Turned Components", value: "turned-components" }
-                  - { label: "Sheet Metal Components", value: "sheet-metal-components" }
-                  - { label: "Press Tools", value: "press-tools" }
-                  - { label: "Elevator Components & Accessories", value: "elevator-components" }
-                  - { label: "Industrial Fabrication & Job Work", value: "fabrication-job-work" }
+                  - { label: "Lighting Components", value: "lighting-components" }
+                  - { label: "Steel Components", value: "steel-components" }
+              - name: group
+                label: "Group inside the category (where it is listed on the category page)"
+                widget: select
+                options:
+                  - { label: "Lighting — Lighting Housings & Components", value: "lighting-housings" }
+                  - { label: "Lighting — Electrical Accessory Housings", value: "electrical-housings" }
+                  - { label: "Steel — Turned Components", value: "turned-components" }
+                  - { label: "Steel — Sheet Metal Components", value: "sheet-metal-components" }
+                  - { label: "Steel — Press Tools", value: "press-tools" }
+                  - { label: "Steel — Elevator Components & Accessories", value: "elevator-components" }
+                  - { label: "Steel — Industrial Fabrication & Job Work", value: "fabrication-job-work" }
               - { name: featured, label: "Show on Home page (max 8 products)", widget: boolean, required: false, default: false }
               - { name: image, label: "Main photo (shown on cards and at the top of the product page)", widget: image, required: false }
               - { name: gallery, label: "More photos (gallery on the product page)", widget: list, required: false, field: { name: image, label: Photo, widget: image } }
@@ -200,15 +206,15 @@ collections:
           - { name: categoriesText, label: "Categories section text", widget: text }
           - { name: categoriesEyebrow, label: "Categories small label", widget: string }
           - name: categories
-            label: "Product categories (detailed sections)"
+            label: "The two product categories (Lighting Components, Steel Components)"
             label_singular: "Category"
             widget: list
+            allow_add: false
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: "Category name", widget: string }
-              - { name: slug, label: "Link id (do not change for existing categories)", widget: string, pattern: ['^[a-z0-9-]+$', "Only lowercase letters, numbers and dashes"] }
-              - { name: filterLabel, label: "Short name on filter button", widget: string }
-              - { name: category, label: "Group", widget: select, options: ["Industrial Products", "Fabrication Services"] }
+              - { name: slug, label: "Link id (do not change)", widget: string, pattern: ['^[a-z0-9-]+$', "Only lowercase letters, numbers and dashes"] }
+              - { name: filterLabel, label: "Name on filter button", widget: string }
               - { name: summary, label: "Short summary (1 line)", widget: string }
               - { name: seoDescription, label: "Google description for this category page", widget: text, required: false }
               - { name: bannerImage, label: "Category page banner image", widget: image, required: false }
@@ -217,6 +223,20 @@ collections:
               - { name: industries, label: "Industries served (list, optional)", widget: list, required: false, field: { name: item, label: Industry, widget: string } }
               - { name: image, label: "Main image (leave empty to show an illustration)", widget: image, required: false }
               - { name: gallery, label: "Gallery images", widget: list, required: false, field: { name: image, label: Image, widget: image } }
+              - name: groups
+                label: "Groups inside this category (sections on the category page)"
+                label_singular: "Group"
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "Group name", widget: string }
+                  - { name: slug, label: "Group id (do not change — products link to it)", widget: string, pattern: ['^[a-z0-9-]+$', "Only lowercase letters, numbers and dashes"] }
+                  - { name: summary, label: "Short summary", widget: string, required: false }
+                  - { name: description, label: "Description", widget: text, required: false }
+                  - { name: items, label: "Range includes (list)", widget: list, required: false, field: { name: item, label: Item, widget: string } }
+                  - { name: industries, label: "Industries served (list)", widget: list, required: false, field: { name: item, label: Industry, widget: string } }
+                  - { name: image, label: "Image (optional)", widget: image, required: false }
+                  - { name: gallery, label: "Gallery (optional)", widget: list, required: false, field: { name: image, label: Image, widget: image } }
           - { name: featuresHeading, label: "Features heading", widget: string }
           - { name: features, label: "Features", widget: list, field: { name: item, label: Feature, widget: string } }
 
@@ -271,6 +291,16 @@ collections:
           - { name: intro, label: "Introduction", widget: text }
           - { name: capabilitiesEyebrow, label: "Capabilities small label", widget: string }
           - { name: capabilitiesHeading, label: "Capabilities heading", widget: string }
+          - { name: galleryEyebrow, label: "Photo gallery small label", widget: string, required: false }
+          - { name: galleryHeading, label: "Photo gallery heading", widget: string, required: false }
+          - { name: galleryText, label: "Photo gallery text", widget: text, required: false }
+          - name: gallery
+            label: "Shop-floor photo gallery (leave empty to show the default product photos)"
+            label_singular: "Photo"
+            widget: list
+            required: false
+            summary: "{{fields.caption}}"
+            fields: [{ name: image, label: Photo, widget: image }, { name: caption, label: Caption, widget: string, required: false }]
           - name: capabilities
             label: "Capabilities"
             label_singular: "Capability"
