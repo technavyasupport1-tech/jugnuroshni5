@@ -262,6 +262,33 @@
     var sel = form.elements.service; if (!sel || !name) return;
     $$('option', sel).forEach(function (o) { if (o.value === name || o.textContent === name) sel.value = o.value || o.textContent; });
   }
+  /* ---------- Toast + "enquiry sent" screen ---------- */
+  var toastBox = d.createElement('div'); toastBox.className = 'toast-box'; toastBox.setAttribute('role', 'status'); toastBox.setAttribute('aria-live', 'polite'); d.body.appendChild(toastBox);
+  function toast(html, type) {
+    var t = d.createElement('div'); t.className = 'toast ' + (type || 'ok');
+    t.innerHTML = '<span class="toast-ic" aria-hidden="true">' + (type === 'ok' ? '&#10003;' : '!') + '</span><p>' + html + '</p><button type="button" aria-label="Close">&times;</button>';
+    toastBox.appendChild(t);
+    var kill = function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); };
+    $('button', t).addEventListener('click', kill);
+    setTimeout(kill, type === 'ok' ? 10000 : 8000);
+  }
+  function showDone(form, who, phone, wantWA) {
+    var done = $('.enq-done', form.parentNode);
+    if (!done) { done = d.createElement('div'); done.className = 'enq-done'; form.parentNode.insertBefore(done, form.nextSibling); }
+    done.innerHTML = '<div class="enq-done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<h3>Thank you, ' + who + '!</h3><p>Your enquiry has been received. Our team will call you shortly' + (phone ? ' on <b>' + phone + '</b>' : '') + '.</p>' +
+      (wantWA ? '<p class="enq-done-wa">WhatsApp has opened with your enquiry — press <b>Send</b> there for a faster reply.</p>' : '') +
+      '<button type="button" class="btn btn-line enq-again">Send another enquiry</button>';
+    form.hidden = true; done.hidden = false;
+    var head = form.parentNode.querySelectorAll(':scope > h2, :scope > .muted'); head.forEach(function (h) { h.hidden = true; });
+    $('.enq-again', done).addEventListener('click', function () {
+      form.reset(); $$('.field', form).forEach(function (f) { f.classList.remove('valid', 'invalid'); });
+      done.hidden = true; form.hidden = false; head.forEach(function (h) { h.hidden = false; });
+      var f = form.elements.name; if (f) f.focus();
+    });
+    done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   function setupForm(form) {
     var check = function (name) {
       var el = form.elements[name]; if (!el) return true;
@@ -303,14 +330,17 @@
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
-          say('ok', '<strong>Thank you, ' + v('name').replace(/[<>&]/g, '') + '!</strong> Your enquiry has been recorded and our team will contact you shortly.' +
-            (wantWA ? ' WhatsApp opens in a new tab with your enquiry — press <b>Send</b> there to share it instantly.' : ''));
-          form.reset(); $$('.field', form).forEach(function (f) { f.classList.remove('valid', 'invalid'); });
+          var who = v('name').replace(/[<>&]/g, ''), phone = v('mobile').replace(/[<>&]/g, '');
+          status.hidden = true;
+          showDone(form, who, phone, wantWA);
+          toast('<strong>Thank you, ' + who + '!</strong> Your enquiry has been received. Our team will call you shortly.', 'ok');
+          form.dispatchEvent(new CustomEvent('enquiry:sent', { bubbles: true }));
         })
         .catch(function () {
           if (waURL) {
             say('info', 'We could not record the enquiry online right now. ' + (wantWA ? 'Your details are ready in WhatsApp — please press <b>Send</b> there.' : '') +
               ' <a class="text-link" href="' + waURL + '" target="_blank" rel="noopener">Send via WhatsApp</a>');
+            toast('Online form is not available right now — please send your enquiry on WhatsApp or call us.', 'info');
           } else {
             say('bad', 'Sorry, the enquiry could not be sent. Please call or email us directly.');
           }
@@ -337,6 +367,8 @@
     }
     if (!panel || typeof panel.showModal !== 'function') return false;
     var pf = $('.enq-form', panel);
+    var doneBox = $('.enq-done', panel);
+    if (doneBox && !doneBox.hidden) { var again = $('.enq-again', doneBox); if (again) again.click(); }
     selectProduct(pf, product); noteFor(pf);
     var st = $('.form-status', pf); if (st && st.classList.contains('ok')) st.hidden = true;
     if (!panel.open) panel.showModal();
@@ -349,6 +381,7 @@
     $('.enq-close', panel).addEventListener('click', closePanel);
     panel.addEventListener('click', function (e) { if (e.target === panel) closePanel(); });
     panel.addEventListener('close', function () { d.body.classList.remove('panel-open'); });
+    panel.addEventListener('enquiry:sent', function () { setTimeout(function () { if (panel.open) closePanel(); }, 3500); });
   }
   // Every "Enquire Now" link opens the panel (capture phase: runs before page-transition handler)
   d.addEventListener('click', function (e) {
@@ -380,4 +413,63 @@
   w.addEventListener('scroll', setBar, { passive: true }); setBar();
 
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+
+/* Factory video: small looping preview on Home; on click the SAME video
+   goes full screen with sound (falls back to a full-page player). */
+(function () {
+  var card = document.querySelector('.vid-card');
+  var preview = document.querySelector('.vid-preview');
+  var modal = document.querySelector('.vid-modal');
+  if (!preview || !modal) return;
+  var full = modal.querySelector('.vid-full');
+  var big = false;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); }
+  function toBig() {
+    big = true;
+    preview.muted = false; preview.loop = false; preview.controls = true;
+    try { preview.currentTime = 0; } catch (e) {}
+    play(preview);
+  }
+  function toSmall() {
+    big = false;
+    preview.muted = true; preview.loop = true; preview.controls = false;
+    play(preview);
+  }
+  function open() {
+    var fs = preview.requestFullscreen || preview.webkitRequestFullscreen;
+    if (fs) {
+      var r;
+      try { r = fs.call(preview); } catch (e) { r = null; }
+      toBig();
+      if (r && r.catch) r.catch(function () { toSmall(); openModal(); });
+      return;
+    }
+    if (preview.webkitEnterFullscreen) { toBig(); try { preview.webkitEnterFullscreen(); return; } catch (e) { toSmall(); } }
+    openModal();
+  }
+  function openModal() {
+    preview.pause();
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+    full.preload = 'auto'; full.muted = false;
+    try { full.currentTime = 0; } catch (e) {}
+    play(full);
+  }
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function onFs() { if (big && fsEl() !== preview) toSmall(); }
+  document.addEventListener('fullscreenchange', onFs);
+  document.addEventListener('webkitfullscreenchange', onFs);
+  preview.addEventListener('webkitendfullscreen', function () { if (big) toSmall(); });
+  preview.addEventListener('ended', function () {
+    if (!big) return;
+    if (fsEl() && document.exitFullscreen) document.exitFullscreen().catch(function () {}); else toSmall();
+  });
+  document.querySelectorAll('[data-video-open]').forEach(function (b) {
+    b.addEventListener('click', function (e) { if (big) return; e.preventDefault(); open(); });
+  });
+  function closeModal() { full.pause(); if (modal.open) modal.close(); }
+  modal.querySelector('.vid-close').addEventListener('click', closeModal);
+  modal.addEventListener('close', function () { full.pause(); toSmall(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  full.addEventListener('ended', closeModal);
 })();

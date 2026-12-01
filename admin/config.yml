@@ -55,6 +55,19 @@ collections:
                   - { name: image, label: "Image (landscape, at least 1920×1080 recommended)", widget: image }
                   - { name: alt, label: "Image description (for Google & accessibility)", widget: string }
                   - { name: label, label: "Caption shown under the banner", widget: string, required: false }
+          - name: video
+            label: "Factory video (small video on Home; opens full screen on click)"
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: file, label: "Video file (MP4, 1920×1080, keep under 20 MB). Leave empty to hide the video", widget: file, required: false }
+              - { name: poster, label: "Cover image shown before the video loads (optional)", widget: image, required: false }
+              - { name: eyebrow, label: "Small text above heading", widget: string, required: false, default: "Inside JURO" }
+              - { name: heading, label: "Heading", widget: string, required: false, default: "See our manufacturing facility" }
+              - { name: text, label: "Short text", widget: text, required: false }
+              - { name: button, label: "Button text", widget: string, required: false, default: "Watch full video" }
+              - { name: heroButton, label: "Small button in top banner", widget: string, required: false, default: "Watch video" }
           - name: intro
             label: "Who we are section"
             widget: object

@@ -285,6 +285,29 @@ function homePage() {
   const proc = HOME.process.map((p, i) => `<li class="reveal" style="--d:${i * 90}ms"><span class="step-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('');
   const inds = HOME.industries.map((x) => `<li>${esc(x)}</li>`).join('');
   const marquee = CUST.customers.map((c) => c.logo ? `<li class="mq-logo"><span class="mq-chip"><img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"></span></li>` : `<li>${esc(c.name)}</li>`).join('');
+  const V = HOME.video || {};
+  const hasVideo = !!(V.file && String(V.file).trim());
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const videoSection = hasVideo ? `
+<section class="section vid-sec" id="factory-video">
+  <div class="wrap vid-grid">
+    <div class="vid-txt reveal">
+      <p class="eyebrow">${esc(T(V.eyebrow, 'Inside JURO'))}</p>
+      <h2>${esc(T(V.heading, 'See our manufacturing facility'))}</h2>
+      ${V.text ? paras(V.text) : ''}
+      <button type="button" class="btn btn-primary" data-video-open>${PLAY}${esc(T(V.button, 'Watch full video'))}</button>
+    </div>
+    <button type="button" class="vid-card reveal-img" data-video-open aria-label="Play the factory video full screen">
+      <video class="vid-preview" src="${esc(V.file)}"${V.poster ? ` poster="${esc(V.poster)}"` : ''} muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <span class="vid-play">${PLAY}</span>
+      <span class="vid-hint">Click to watch full screen</span>
+    </button>
+  </div>
+</section>
+<dialog class="vid-modal" aria-label="Factory video">
+  <button type="button" class="vid-close" aria-label="Close video">×</button>
+  <video class="vid-full" src="${esc(V.file)}"${V.poster ? ` poster="${esc(V.poster)}"` : ''} controls playsinline preload="none"></video>
+</dialog>` : '';
   const machinesTop = INFRA.machines.slice(0, 6).map((m) => `<li><b>${esc(m.qty)}</b><span>${esc(m.name)}</span></li>`).join('');
 
   const body = `
@@ -299,6 +322,7 @@ function homePage() {
     <div class="hero-actions">
       <a class="btn btn-primary btn-lg" href="/contact/#enquiry" data-magnetic>${esc(H.primaryButton)}${ICONS.arrow}</a>
       <a class="btn btn-line btn-lg" href="/products/">${esc(H.secondaryButton)}</a>
+      ${hasVideo ? `<button type="button" class="btn-watch" data-video-open><span>${PLAY}</span>${esc(T(V.heroButton, 'Watch video'))}</button>` : ''}
     </div>
     <div class="hero-stats">${stats}</div>
     <div class="hero-meta">
@@ -314,6 +338,7 @@ function homePage() {
   <p class="mq-title">${esc(T(S.marqueeTitle, 'Trusted supplier to'))}</p>
   <div class="marquee"><ul>${marquee}</ul><ul aria-hidden="true">${marquee}</ul></div>
 </section>
+${videoSection}
 
 <section class="section intro" id="intro">
   <div class="wrap intro-grid">
