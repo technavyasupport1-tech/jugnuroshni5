@@ -415,61 +415,69 @@
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 })();
 
-/* Factory video: small looping preview on Home; on click the SAME video
-   goes full screen with sound (falls back to a full-page player). */
+/* Factory video: plays on its own (muted, looping) in its place on Home.
+   On click it restarts right there with sound and player controls —
+   the player's own full-screen button is there if the visitor wants it. */
 (function () {
-  var card = document.querySelector('.vid-card');
-  var preview = document.querySelector('.vid-preview');
-  var modal = document.querySelector('.vid-modal');
-  if (!preview || !modal) return;
-  var full = modal.querySelector('.vid-full');
-  var big = false;
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); }
-  function toBig() {
-    big = true;
-    preview.muted = false; preview.loop = false; preview.controls = true;
-    try { preview.currentTime = 0; } catch (e) {}
-    play(preview);
+  var btn = document.querySelector('.vid-card');
+  var video = document.querySelector('.vid-preview');
+  if (!btn || !video) return;
+  // a <button> can't hold a working video player, so swap it for a plain box
+  var card = document.createElement('div');
+  card.className = btn.className;
+  card.setAttribute('role', 'button');
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('aria-label', btn.getAttribute('aria-label') || 'Play video');
+  while (btn.firstChild) card.appendChild(btn.firstChild);
+  btn.parentNode.replaceChild(card, btn);
+  // keep the reveal animation working on the new box
+  if (card.classList.contains('reveal-img') && !card.classList.contains('in')) {
+    if ('IntersectionObserver' in window) {
+      var rio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { card.classList.add('in'); rio.disconnect(); } }); }, { threshold: 0.15 });
+      rio.observe(card);
+    } else card.classList.add('in');
   }
-  function toSmall() {
-    big = false;
-    preview.muted = true; preview.loop = true; preview.controls = false;
-    play(preview);
+  video.removeAttribute('aria-hidden');
+  video.removeAttribute('tabindex');
+  var overlay = card.querySelectorAll('.vid-play, .vid-hint');
+  var live = false;
+  function play() { var p = video.play(); if (p && p.catch) p.catch(function () { video.muted = true; video.play(); }); }
+  video.muted = true;
+  play(); // moving the video into the new box pauses it — start the quiet preview again
+  function start() {
+    if (live) return;
+    live = true;
+    for (var i = 0; i < overlay.length; i++) overlay[i].style.display = 'none';
+    card.style.cursor = 'default';
+    card.removeAttribute('role');
+    card.removeAttribute('tabindex');
+    video.style.transform = 'none';
+    video.muted = false;
+    video.loop = false;
+    video.controls = true;
+    try { video.currentTime = 0; } catch (e) {}
+    play();
   }
-  function open() {
-    var fs = preview.requestFullscreen || preview.webkitRequestFullscreen;
-    if (fs) {
-      var r;
-      try { r = fs.call(preview); } catch (e) { r = null; }
-      toBig();
-      if (r && r.catch) r.catch(function () { toSmall(); openModal(); });
-      return;
-    }
-    if (preview.webkitEnterFullscreen) { toBig(); try { preview.webkitEnterFullscreen(); return; } catch (e) { toSmall(); } }
-    openModal();
-  }
-  function openModal() {
-    preview.pause();
-    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
-    full.preload = 'auto'; full.muted = false;
-    try { full.currentTime = 0; } catch (e) {}
-    play(full);
-  }
-  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
-  function onFs() { if (big && fsEl() !== preview) toSmall(); }
-  document.addEventListener('fullscreenchange', onFs);
-  document.addEventListener('webkitfullscreenchange', onFs);
-  preview.addEventListener('webkitendfullscreen', function () { if (big) toSmall(); });
-  preview.addEventListener('ended', function () {
-    if (!big) return;
-    if (fsEl() && document.exitFullscreen) document.exitFullscreen().catch(function () {}); else toSmall();
-  });
+  card.addEventListener('click', start);
+  card.addEventListener('keydown', function (e) { if (!live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); start(); } });
+  // other "watch" buttons (banner, text) scroll to the video and start it there
   document.querySelectorAll('[data-video-open]').forEach(function (b) {
-    b.addEventListener('click', function (e) { if (big) return; e.preventDefault(); open(); });
+    if (b === card) return;
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      start();
+    });
   });
-  function closeModal() { full.pause(); if (modal.open) modal.close(); }
-  modal.querySelector('.vid-close').addEventListener('click', closeModal);
-  modal.addEventListener('close', function () { full.pause(); toSmall(); });
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  full.addEventListener('ended', closeModal);
+  video.addEventListener('ended', function () {
+    // back to the quiet looping preview
+    live = false;
+    video.controls = false; video.muted = true; video.loop = true;
+    video.style.transform = '';
+    for (var i = 0; i < overlay.length; i++) overlay[i].style.display = '';
+    card.style.cursor = '';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    play();
+  });
 })();
