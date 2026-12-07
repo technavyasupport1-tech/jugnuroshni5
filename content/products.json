@@ -1,26 +1,27 @@
 {
-  "seoTitle": "Products — Turned Components, Sheet Metal Parts, Press Tools | JURO",
-  "seoDescription": "JURO products: LED bulb housings, concealed and spot light housings, panel clips, extension board housings, turned components, sheet metal parts, press tools and fabrication — Jugnu Roshni Pvt. Ltd., Ghaziabad.",
+  "seoTitle": "Products — Lighting & Steel Components | JURO, Ghaziabad",
+  "seoDescription": "LED bulb housings, light & electrical housings, turned pins and bushes, sheet metal brackets, press tools and fabrication — made to your drawings.\nJURO products: LED bulb housings, concealed and spotlight housings, panel clips, extension board housings, turned components, sheet metal parts, press tools and fabrication — Jugnu Roshni Pvt. Ltd., Ghaziabad.",
   "bannerImage": "/images/products/lighting/led-bulb-housing-range.jpg",
   "heading": "Our Products",
   "intro": "Housings and components for the lighting and electrical industries, turned components, sheet metal parts, press tools and fabrication — made to your drawings.",
   "gridHeading": "Product range",
+  "gridEyebrow": "Catalogue",
   "gridText": "Filter by category, or send us your drawing for a part that is not listed here.",
   "products": [
     {
+      "parts": [
+        "Housing body",
+        "Diffuser"
+      ],
+      "readyCaption": "",
       "name": "LED Bulb Housing — A67 mm",
       "slug": "led-bulb-housing-a67-mm",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": true,
-      "image": "/images/products/lighting/led-bulb-housing-a67.jpg",
       "gallery": [
         "/images/products/lighting/led-bulb-housing-a67.jpg",
         "/images/products/lighting/part-a80-housing.jpg",
         "/images/products/lighting/part-a80-diffuser.jpg"
       ],
-      "description": "Two-part LED bulb housing — body and diffuser — 67 mm diameter, 130 mm height.",
-      "overview": "A two-part moulded LED bulb housing made up of the body and the diffuser. The body is moulded in glass-filled PBT for strength and heat resistance, and the diffuser in PC for even light spread. Supplied as a blank moulded housing, ready for the customer's LED module and driver.",
       "specs": [
         {
           "label": "Model",
@@ -59,28 +60,33 @@
           "value": "34.00 g (approx.)"
         }
       ],
-      "parts": [
-        "Housing body",
-        "Diffuser"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "A two-part moulded LED bulb housing made up of the body and the diffuser. The body is moulded in glass-filled PBT for strength and heat resistance, and the diffuser in PC for even light spread. Supplied as a blank moulded housing, ready for the customer's LED module and driver.",
+      "image": "/images/products/lighting/led-bulb-housing-a67.jpg",
+      "description": "Two-part LED bulb housing — body and diffuser — 67 mm diameter, 130 mm height.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "A-55 HB housing / diffuser / cup",
+        "A-57 LB housing / diffuser / cup / plate",
+        "A-60 housing / diffuser / cup (P4)",
+        "A-65 HB & LB housing / diffuser / cup / plate",
+        "A-70 housing / diffuser / cup",
+        "A-80 housing / diffuser / cup",
+        "A-95 housing / diffuser / cup"
+      ],
+      "readyCaption": "",
       "name": "LED Bulb Housing Range — A Series",
       "slug": "led-bulb-housing-range-a-series",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": true,
-      "image": "/images/products/lighting/led-bulb-housing-range.jpg",
       "gallery": [
         "/images/products/lighting/led-bulb-housing-range.jpg",
         "/images/products/lighting/part-a80-housing.jpg",
         "/images/products/lighting/part-a80-cup.jpg",
         "/images/products/lighting/part-a80-diffuser.jpg"
       ],
-      "description": "Housings, diffusers, cups and plates for A-55 to A-95 mm LED bulbs.",
-      "overview": "A complete range of LED bulb housing parts in A-series sizes from 55 mm to 95 mm, including HB and LB variants. Each size is available as a set of housing, diffuser, cup and, where required, plate. Every part is checked for outer diameter, inner diameter, height, neck diameter and weight using digital vernier calipers and weighing scales.",
       "specs": [
         {
           "label": "Sizes",
@@ -111,33 +117,30 @@
           "value": "Digital vernier caliper, weighing scale, micrometer"
         }
       ],
-      "parts": [
-        "A-55 HB housing / diffuser / cup",
-        "A-57 LB housing / diffuser / cup / plate",
-        "A-60 housing / diffuser / cup (P4)",
-        "A-65 HB & LB housing / diffuser / cup / plate",
-        "A-70 housing / diffuser / cup",
-        "A-80 housing / diffuser / cup",
-        "A-95 housing / diffuser / cup"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "A complete range of LED bulb housing parts in A-series sizes from 55 mm to 95 mm, including HB and LB variants. Each size is available as a set of housing, diffuser, cup and, where required, plate. Every part is checked for outer diameter, inner diameter, height, neck diameter and weight using digital vernier calipers and weighing scales.",
+      "image": "/images/products/lighting/led-bulb-housing-range.jpg",
+      "description": "Housings, diffusers, cups and plates for A-55 to A-95 mm LED bulbs.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "H-80 housing / diffuser / cup",
+        "H-100 housing / diffuser / cup",
+        "H-120 housing / diffuser / cup",
+        "H-140 housing / diffuser / cup"
+      ],
+      "readyCaption": "",
       "name": "High-Wattage Bulb Housing — H Series",
       "slug": "high-wattage-bulb-housing-h-series",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": false,
-      "image": "/images/products/lighting/high-wattage-bulb-housing.jpg",
       "gallery": [
         "/images/products/lighting/high-wattage-bulb-housing.jpg",
         "/images/products/lighting/part-h100-housing.jpg",
         "/images/products/lighting/part-h120-diffuser.jpg",
         "/images/products/lighting/part-h140-cup.jpg"
       ],
-      "description": "Housings, diffusers and cups for H-80 to H-140 mm high-wattage LED bulbs.",
-      "overview": "Larger housing sets for high-wattage LED bulbs in H-series sizes from 80 mm to 140 mm. Each size has a finned housing for heat dissipation, a matching diffuser and a metal cup, all inspected for dimensions and weight before dispatch.",
       "specs": [
         {
           "label": "Sizes",
@@ -156,27 +159,27 @@
           "value": "Digital vernier caliper, weighing scale, micrometer"
         }
       ],
-      "parts": [
-        "H-80 housing / diffuser / cup",
-        "H-100 housing / diffuser / cup",
-        "H-120 housing / diffuser / cup",
-        "H-140 housing / diffuser / cup"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Larger housing sets for high-wattage LED bulbs in H-series sizes from 80 mm to 140 mm. Each size has a finned housing for heat dissipation, a matching diffuser and a metal cup, all inspected for dimensions and weight before dispatch.",
+      "image": "/images/products/lighting/high-wattage-bulb-housing.jpg",
+      "description": "Housings, diffusers and cups for H-80 to H-140 mm high-wattage LED bulbs.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "AC/DC housing",
+        "AC/DC diffuser",
+        "AC/DC ring",
+        "AC/DC plate"
+      ],
+      "readyCaption": "",
       "name": "AC/DC Bulb Housing",
       "slug": "ac-dc-bulb-housing",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": false,
-      "image": "/images/products/lighting/acdc-bulb-housing.jpg",
       "gallery": [
         "/images/products/lighting/acdc-bulb-housing.jpg"
       ],
-      "description": "Housing, diffuser, ring and plate set for AC/DC (rechargeable) LED bulbs.",
-      "overview": "A housing set for AC/DC LED bulbs consisting of the housing, diffuser, ring and plate. Parts are moulded to close tolerances so that the assembly fits without gaps.",
       "specs": [
         {
           "label": "Housing OD",
@@ -203,28 +206,26 @@
           "value": "Housing, diffuser, ring, plate"
         }
       ],
-      "parts": [
-        "AC/DC housing",
-        "AC/DC diffuser",
-        "AC/DC ring",
-        "AC/DC plate"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "A housing set for AC/DC LED bulbs consisting of the housing, diffuser, ring and plate. Parts are moulded to close tolerances so that the assembly fits without gaps.",
+      "image": "/images/products/lighting/acdc-bulb-housing.jpg",
+      "description": "Housing, diffuser, ring and plate set for AC/DC (rechargeable) LED bulbs.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "Front ring housing",
+        "Back housing"
+      ],
+      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers.",
       "name": "Concealed Light Housing",
       "slug": "concealed-light-housing",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": true,
-      "image": "/images/products/lighting/concealed-light-housing.jpg",
       "gallery": [
         "/images/products/lighting/concealed-light-housing.jpg",
         "/images/products/lighting/concealed-light-in-use.jpg"
       ],
-      "description": "Round PC housing for concealed downlights — 110 mm outer diameter, 70 mm cut-out.",
-      "overview": "A round concealed light housing moulded in high-strength polycarbonate with a matte white finish. Designed to take LED modules and COBs, with a smooth front ring for a clean ceiling finish.",
       "specs": [
         {
           "label": "Model",
@@ -259,25 +260,25 @@
           "value": "22.00 g"
         }
       ],
-      "parts": [
-        "Front ring housing",
-        "Back housing"
-      ],
       "readyImage": "/images/products/lighting/concealed-light-in-use.jpg",
-      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers."
+      "overview": "A round concealed light housing moulded in high-strength polycarbonate with a matte white finish. Designed to take LED modules and COBs, with a smooth front ring for a clean ceiling finish.",
+      "image": "/images/products/lighting/concealed-light-housing.jpg",
+      "description": "Round PC housing for concealed downlights — 110 mm outer diameter, 70 mm cut-out.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "Housing body",
+        "Spring clips"
+      ],
+      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers.",
       "name": "Spot Light Housing — 2W",
       "slug": "spot-light-housing-2w",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": true,
-      "image": "/images/products/lighting/spot-light-housing.jpg",
       "gallery": [
         "/images/products/lighting/spot-light-housing.jpg"
       ],
-      "description": "Compact PC housing for 2W LED spot lights — 42 mm outer diameter, 32.4 mm cut-out.",
-      "overview": "A compact white polycarbonate housing for 2W LED spot lights, with spring clips for recessed mounting. Used for accent and decorative lighting in homes, offices, retail stores and showrooms.",
       "specs": [
         {
           "label": "Model",
@@ -312,25 +313,25 @@
           "value": "2W LED spot lights"
         }
       ],
-      "parts": [
-        "Housing body",
-        "Spring clips"
-      ],
       "readyImage": "/images/products/lighting/spot-light-housing.jpg",
-      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers."
+      "overview": "A compact white polycarbonate housing for 2W LED spot lights, with spring clips for recessed mounting. Used for accent and decorative lighting in homes, offices, retail stores and showrooms.",
+      "image": "/images/products/lighting/spot-light-housing.jpg",
+      "description": "Compact PC housing for 2W LED spot lights — 42 mm outer diameter, 32.4 mm cut-out.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "Clip body",
+        "Coil spring"
+      ],
+      "readyCaption": "",
       "name": "Panel Mounting Clip",
       "slug": "panel-mounting-clip",
-      "category": "lighting-components",
-      "group": "lighting-housings",
       "featured": false,
-      "image": "/images/products/lighting/panel-mounting-clip.jpg",
       "gallery": [
         "/images/products/lighting/panel-mounting-clip.jpg"
       ],
-      "description": "Nickel-plated spring clip for mounting 1×1 and 2×2 LED panels.",
-      "overview": "A spring-type mounting clip for recessed LED panels and fixtures. Made from MS with a nickel-plated silver finish and a high-tension coil spring for a firm hold across different ceiling thicknesses.",
       "specs": [
         {
           "label": "Material",
@@ -357,20 +358,23 @@
           "value": "12 g (approx.)"
         }
       ],
-      "parts": [
-        "Clip body",
-        "Coil spring"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "A spring-type mounting clip for recessed LED panels and fixtures. Made from MS with a nickel-plated silver finish and a high-tension coil spring for a firm hold across different ceiling thicknesses.",
+      "image": "/images/products/lighting/panel-mounting-clip.jpg",
+      "description": "Nickel-plated spring clip for mounting 1×1 and 2×2 LED panels.",
+      "category": "lighting-components",
+      "group": "lighting-housings"
     },
     {
+      "parts": [
+        "Front housing",
+        "Back cover",
+        "Socket plate"
+      ],
+      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers.",
       "name": "Extension Board Housings",
       "slug": "extension-board-housings",
-      "category": "lighting-components",
-      "group": "electrical-housings",
       "featured": true,
-      "image": "/images/products/lighting/extension-board-4-socket.jpg",
       "gallery": [
         "/images/products/lighting/extension-board-4-socket.jpg",
         "/images/products/lighting/extension-board-3-socket.jpg",
@@ -378,8 +382,6 @@
         "/images/products/lighting/extension-board-triangle.jpg",
         "/images/products/lighting/extension-board-cube.jpg"
       ],
-      "description": "Moulded multi-socket extension board housings in five designs.",
-      "overview": "Front and back housings for multi-socket extension boards, available in five designs: a long strip with USB openings, a round 4-socket strip with indicator, a block type, a compact triangle with handle and a compact cube. Back covers include screw slots for wall mounting.",
       "specs": [
         {
           "label": "Designs",
@@ -402,26 +404,25 @@
           "value": "Front + back housing set"
         }
       ],
-      "parts": [
-        "Front housing",
-        "Back cover",
-        "Socket plate"
-      ],
       "readyImage": "/images/products/lighting/extension-board-3-socket.jpg",
-      "readyCaption": "Finished product shown for reference — JURO manufactures the housing and components; assembly is done by our customers."
+      "overview": "Front and back housings for multi-socket extension boards, available in five designs: a long strip with USB openings, a round 4-socket strip with indicator, a block type, a compact triangle with handle and a compact cube. Back covers include screw slots for wall mounting.",
+      "image": "/images/products/lighting/extension-board-4-socket.jpg",
+      "description": "Moulded multi-socket extension board housings in five designs.",
+      "category": "lighting-components",
+      "group": "electrical-housings"
     },
     {
+      "parts": [
+        "Front plate housing",
+        "Back box"
+      ],
+      "readyCaption": "",
       "name": "16A Socket-with-Switch Box Housing",
       "slug": "16a-socket-with-switch-box-housing",
-      "category": "lighting-components",
-      "group": "electrical-housings",
       "featured": false,
-      "image": "/images/products/lighting/combined-box-16a.jpg",
       "gallery": [
         "/images/products/lighting/combined-box-16a.jpg"
       ],
-      "description": "Polycarbonate combined box housing for a 16A socket with switch.",
-      "overview": "A flush-mounting combined box housing for a 16A 3-pin socket with a one-way switch. Moulded in polycarbonate with a premium glossy white finish, for residential and commercial use.",
       "specs": [
         {
           "label": "Type",
@@ -448,188 +449,183 @@
           "value": "Flush mounting"
         }
       ],
-      "parts": [
-        "Front plate housing",
-        "Back box"
-      ],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "A flush-mounting combined box housing for a 16A 3-pin socket with a one-way switch. Moulded in polycarbonate with a premium glossy white finish, for residential and commercial use.",
+      "image": "/images/products/lighting/combined-box-16a.jpg",
+      "description": "Polycarbonate combined box housing for a 16A socket with switch.",
+      "category": "lighting-components",
+      "group": "electrical-housings"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Precision Turned Pins & Studs",
       "slug": "precision-turned-pins-studs",
-      "category": "steel-components",
-      "group": "turned-components",
       "featured": true,
-      "image": "/images/products/turned-components-1.jpg",
       "gallery": [
         "/images/products/turned-components-1.jpg"
       ],
-      "description": "Studs, square pins, anchors and coil rivets machined to your drawing.",
-      "overview": "Studs, square pins, anchors and coil rivets machined to your drawing.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Studs, square pins, anchors and coil rivets machined to your drawing.",
+      "image": "/images/products/turned-components-1.jpg",
+      "description": "Studs, square pins, anchors and coil rivets machined to your drawing.",
+      "category": "steel-components",
+      "group": "turned-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Bushes, Spacers & Turned Fittings",
       "slug": "bushes-spacers-turned-fittings",
-      "category": "steel-components",
-      "group": "turned-components",
       "featured": true,
-      "image": "/images/products/turned-components-2.jpg",
       "gallery": [
         "/images/products/turned-components-2.jpg"
       ],
-      "description": "Bushes, spacers, cable adjusters and threaded fittings in brass, aluminium and SS.",
-      "overview": "Bushes, spacers, cable adjusters and threaded fittings in brass, aluminium and SS.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Bushes, spacers, cable adjusters and threaded fittings in brass, aluminium and SS.",
+      "image": "/images/products/turned-components-2.jpg",
+      "description": "Bushes, spacers, cable adjusters and threaded fittings in brass, aluminium and SS.",
+      "category": "steel-components",
+      "group": "turned-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Formed Covers & Housings",
       "slug": "formed-covers-housings",
-      "category": "steel-components",
-      "group": "sheet-metal-components",
       "featured": true,
-      "image": "/images/products/sheet-metal-brackets.jpg",
       "gallery": [
         "/images/products/sheet-metal-brackets.jpg"
       ],
-      "description": "Bent and punched sheet metal covers and housings for electrical and industrial equipment.",
-      "overview": "Bent and punched sheet metal covers and housings for electrical and industrial equipment.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Bent and punched sheet metal covers and housings for electrical and industrial equipment.",
+      "image": "/images/products/sheet-metal-brackets.jpg",
+      "description": "Bent and punched sheet metal covers and housings for electrical and industrial equipment.",
+      "category": "steel-components",
+      "group": "sheet-metal-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Mounting Brackets",
       "slug": "mounting-brackets",
-      "category": "steel-components",
-      "group": "sheet-metal-components",
       "featured": false,
-      "image": "/images/products/sheet-metal-bracket-2.jpg",
       "gallery": [
         "/images/products/sheet-metal-bracket-2.jpg"
       ],
-      "description": "Formed brackets with punched mounting holes, made to customer drawings.",
-      "overview": "Formed brackets with punched mounting holes, made to customer drawings.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Formed brackets with punched mounting holes, made to customer drawings.",
+      "image": "/images/products/sheet-metal-bracket-2.jpg",
+      "description": "Formed brackets with punched mounting holes, made to customer drawings.",
+      "category": "steel-components",
+      "group": "sheet-metal-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Pressed Angle Clamps",
       "slug": "pressed-angle-clamps",
-      "category": "steel-components",
-      "group": "sheet-metal-components",
       "featured": false,
-      "image": "/images/products/sheet-metal-clamps.jpg",
       "gallery": [
         "/images/products/sheet-metal-clamps.jpg"
       ],
-      "description": "Pressed and bent clamps for fixing and support applications.",
-      "overview": "Pressed and bent clamps for fixing and support applications.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Pressed and bent clamps for fixing and support applications.",
+      "image": "/images/products/sheet-metal-clamps.jpg",
+      "description": "Pressed and bent clamps for fixing and support applications.",
+      "category": "steel-components",
+      "group": "sheet-metal-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Pressed Cups",
       "slug": "pressed-cups",
-      "category": "steel-components",
-      "group": "sheet-metal-components",
       "featured": false,
-      "image": "/images/products/sheet-metal-cup.jpg",
       "gallery": [
         "/images/products/sheet-metal-cup.jpg"
       ],
-      "description": "Drawn and pierced sheet metal cups produced on in-house power presses.",
-      "overview": "Drawn and pierced sheet metal cups produced on in-house power presses.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Drawn and pierced sheet metal cups produced on in-house power presses.",
+      "image": "/images/products/sheet-metal-cup.jpg",
+      "description": "Drawn and pierced sheet metal cups produced on in-house power presses.",
+      "category": "steel-components",
+      "group": "sheet-metal-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Punched Discs & Plates",
       "slug": "punched-discs-plates",
-      "category": "steel-components",
-      "group": "sheet-metal-components",
       "featured": false,
-      "image": "/images/products/sheet-metal-disc.jpg",
       "gallery": [
         "/images/products/sheet-metal-disc.jpg"
       ],
-      "description": "Blanked and pierced discs and plates in the hole pattern you specify.",
-      "overview": "Blanked and pierced discs and plates in the hole pattern you specify.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Blanked and pierced discs and plates in the hole pattern you specify.",
+      "image": "/images/products/sheet-metal-disc.jpg",
+      "description": "Blanked and pierced discs and plates in the hole pattern you specify.",
+      "category": "steel-components",
+      "group": "sheet-metal-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Press Tools",
       "slug": "press-tools",
-      "category": "steel-components",
-      "group": "press-tools",
       "featured": false,
-      "image": "",
       "gallery": [],
-      "description": "Blanking, piercing and forming tools for sheet metal parts.",
-      "overview": "Blanking, piercing and forming tools for sheet metal parts.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Blanking, piercing and forming tools for sheet metal parts.",
+      "image": "",
+      "description": "Blanking, piercing and forming tools for sheet metal parts.",
+      "category": "steel-components",
+      "group": "press-tools"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Elevator Components & Accessories",
       "slug": "elevator-components-accessories",
-      "category": "steel-components",
-      "group": "elevator-components",
       "featured": false,
-      "image": "",
       "gallery": [],
-      "description": "Machined and sheet metal parts and accessories for elevator manufacturers.",
-      "overview": "Machined and sheet metal parts and accessories for elevator manufacturers.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "Machined and sheet metal parts and accessories for elevator manufacturers.",
+      "image": "",
+      "description": "Machined and sheet metal parts and accessories for elevator manufacturers.",
+      "category": "steel-components",
+      "group": "elevator-components"
     },
     {
+      "parts": [],
+      "readyCaption": "",
       "name": "Fabrication & Job Work",
       "slug": "fabrication-job-work",
-      "category": "steel-components",
-      "group": "fabrication-job-work",
       "featured": false,
-      "image": "",
       "gallery": [],
-      "description": "MIG and arc welding, gas cutting, machining and pressing job work.",
-      "overview": "MIG and arc welding, gas cutting, machining and pressing job work.",
       "specs": [],
-      "parts": [],
       "readyImage": "",
-      "readyCaption": ""
+      "overview": "MIG and arc welding, gas cutting, machining and pressing job work.",
+      "image": "",
+      "description": "MIG and arc welding, gas cutting, machining and pressing job work.",
+      "category": "steel-components",
+      "group": "fabrication-job-work"
     }
   ],
   "categoriesHeading": "Our two product categories",
+  "categoriesText": "Everything we make falls under Lighting Components or Steel Components. Open a category to see every product in it.",
+  "categoriesEyebrow": "Categories",
   "categories": [
     {
-      "title": "Lighting Components",
-      "slug": "lighting-components",
-      "filterLabel": "Lighting Components",
-      "summary": "Housings, diffusers, cups, rings and clips for LED bulbs, downlights and panels — plus moulded electrical accessory housings.",
-      "seoDescription": "Lighting components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: LED bulb housings (A-series, H-series, AC/DC), concealed and spot light housings, panel mounting clips, and extension board and socket-box housings.",
-      "bannerImage": "/images/products/lighting/concealed-light-housing.jpg",
-      "description": "We manufacture housings and components for the lighting industry: LED bulb housings with matching diffusers, cups, rings and plates, concealed and spot light housings, and spring-type panel mounting clips. Parts are produced to the customer's drawing and inspected for outer diameter, inner diameter, height, neck diameter and weight before dispatch.\n\nWe supply the housing and components; our customers assemble the electronics and finished light.",
       "items": [
         "LED bulb housings",
         "Diffusers",
@@ -642,11 +638,9 @@
         "Socket-with-switch box housings",
         "Wall-mount back covers"
       ],
-      "industries": [
-        "Lighting",
-        "Electrical accessories"
-      ],
-      "image": "/images/products/lighting/concealed-light-housing.jpg",
+      "summary": "Housings, diffusers, cups, rings and clips for LED bulbs, downlights and panels — plus moulded electrical accessory housings.",
+      "slug": "lighting-components",
+      "bannerImage": "/images/products/lighting/concealed-light-housing.jpg",
       "gallery": [
         "/images/products/lighting/concealed-light-housing.jpg",
         "/images/products/lighting/led-bulb-housing-range.jpg",
@@ -702,16 +696,18 @@
             "/images/products/lighting/extension-board-cube.jpg"
           ]
         }
-      ]
+      ],
+      "title": "Lighting Components",
+      "image": "/images/products/lighting/concealed-light-housing.jpg",
+      "filterLabel": "Lighting Components",
+      "industries": [
+        "Lighting",
+        "Electrical accessories"
+      ],
+      "description": "We manufacture housings and components for the lighting industry: LED bulb housings with matching diffusers, cups, rings and plates, concealed and spot light housings, and spring-type panel mounting clips. Parts are produced to the customer's drawing and inspected for outer diameter, inner diameter, height, neck diameter and weight before dispatch.\n\nWe supply the housing and components; our customers assemble the electronics and finished light.",
+      "seoDescription": "Lighting components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: LED bulb housings (A-series, H-series, AC/DC), concealed and spot light housings, panel mounting clips, and extension board and socket-box housings."
     },
     {
-      "title": "Steel Components",
-      "slug": "steel-components",
-      "filterLabel": "Steel Components",
-      "summary": "Precision turned components, sheet metal parts, press tools, elevator components and fabrication work.",
-      "seoDescription": "Steel components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: precision turned components, sheet metal brackets, covers, clamps and cups, press tools, elevator components and industrial fabrication.",
-      "bannerImage": "/images/hero/hero-sheet-metal.jpg",
-      "description": "We manufacture metal components for the switchgear, lighting, energy meter, automobile and elevator industries: precision turned parts, pressed and formed sheet metal parts, press tools, elevator components and fabricated assemblies. Every part is made to the customer's drawing and checked before dispatch.",
       "items": [
         "Coil rivets",
         "Mini coil rivets",
@@ -744,14 +740,9 @@
         "Machining job work",
         "Pressing job work"
       ],
-      "industries": [
-        "Switchgear",
-        "Lighting",
-        "Energy meters",
-        "Automobile",
-        "Elevators"
-      ],
-      "image": "/images/products/sheet-metal-brackets.jpg",
+      "summary": "Precision turned components, sheet metal parts, press tools, elevator components and fabrication work.",
+      "slug": "steel-components",
+      "bannerImage": "/images/hero/hero-sheet-metal.jpg",
       "gallery": [
         "/images/products/sheet-metal-brackets.jpg",
         "/images/products/sheet-metal-bracket-2.jpg",
@@ -863,7 +854,19 @@
           "image": "",
           "gallery": []
         }
-      ]
+      ],
+      "title": "Steel Components",
+      "image": "/images/products/sheet-metal-brackets.jpg",
+      "filterLabel": "Steel Components",
+      "industries": [
+        "Switchgear",
+        "Lighting",
+        "Energy meters",
+        "Automobile",
+        "Elevators"
+      ],
+      "description": "We manufacture metal components for the switchgear, lighting, energy meter, automobile and elevator industries: precision turned parts, pressed and formed sheet metal parts, press tools, elevator components and fabricated assemblies. Every part is made to the customer's drawing and checked before dispatch.",
+      "seoDescription": "Steel components by Jugnu Roshni Pvt. Ltd. (JURO), Ghaziabad: precision turned components, sheet metal brackets, covers, clamps and cups, press tools, elevator components and industrial fabrication."
     }
   ],
   "featuresHeading": "Features of our range",
@@ -873,9 +876,6 @@
     "Precision engineered",
     "Corrosion resistant"
   ],
-  "gridEyebrow": "Catalogue",
-  "categoriesEyebrow": "Categories",
   "featuresEyebrow": "Quality you can rely on",
-  "featuresText": "Every component is checked on defined parameters before it leaves our works.",
-  "categoriesText": "Everything we make falls under Lighting Components or Steel Components. Open a category to see every product in it."
+  "featuresText": "Every component is checked on defined parameters before it leaves our works."
 }
