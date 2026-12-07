@@ -1,0 +1,48 @@
+/*  JURO Website — Enquiries to Google Sheet + Email
+    1. Is code ko Google Sheet ke  Extensions > Apps Script  mein paste karein.
+    2. Neeche NOTIFY_EMAIL mein woh email likhein jahan har enquiry ka mail jaana chahiye
+       (ek se zyada ho to comma lagakar: "a@x.com,b@y.com").
+    3. Deploy > New deployment > Web app  (Execute as: Me, Who has access: Anyone) > Deploy.
+    4. Jo Web app URL mile, use website admin > Company Details > "Enquiry Google Sheet link" mein daalein.
+*/
+var NOTIFY_EMAIL = "info@jugnuroshni.com";
+
+var COLUMNS = [
+  ["submitted_at", "Date & Time"],
+  ["name", "Name"],
+  ["company", "Company"],
+  ["mobile", "Mobile"],
+  ["email", "Email"],
+  ["service", "Requirement"],
+  ["message", "Message"],
+  ["page", "Sent from page"]
+];
+
+function doPost(e) {
+  var p = (e && e.parameter) || {};
+  if (p.company_website) return ContentService.createTextOutput("ok"); // spam bot
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(COLUMNS.map(function (c) { return c[1]; }));
+      sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold").setBackground("#1b2f63").setFontColor("#ffffff");
+      sheet.setFrozenRows(1);
+    }
+    if (!p.submitted_at) p.submitted_at = Utilities.formatDate(new Date(), "Asia/Kolkata", "dd/MM/yyyy, hh:mm a");
+    sheet.appendRow(COLUMNS.map(function (c) { return String(p[c[0]] || "").slice(0, 2000); }));
+  } finally {
+    lock.releaseLock();
+  }
+  if (NOTIFY_EMAIL) {
+    var body = COLUMNS.map(function (c) { return c[1] + ": " + (p[c[0]] || "-"); }).join("\n");
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      subject: "New website enquiry — " + (p.name || "") + (p.company ? " (" + p.company + ")" : ""),
+      body: body,
+      replyTo: p.email || NOTIFY_EMAIL
+    });
+  }
+  return ContentService.createTextOutput("ok");
+}

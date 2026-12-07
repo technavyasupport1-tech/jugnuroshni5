@@ -31,6 +31,14 @@ const paras = (t = '') => String(t).split(/\n\s*\n/).filter(Boolean).map((p) => 
 const lines = (t = '') => esc(t).replace(/\n/g, '<br>');
 const tel = (p = '') => 'tel:' + String(p).replace(/[^\d+]/g, '');
 const waNum = String(S.whatsappNumber || '').replace(/\D/g, '');
+// Google Tag Manager — container ID can be changed in admin (Company Details); empty = off
+const GTM = (S.gtmId === undefined ? 'GTM-KW32VZP8' : String(S.gtmId || '')).trim().toUpperCase();
+const gtmHead = /^GTM-[A-Z0-9]+$/.test(GTM) ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>
+<!-- End Google Tag Manager -->` : '';
+const gtmBody = gtmHead ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->` : '';
 const waLink = (msg) => waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg || S.whatsappGreeting || '')}` : '/contact/#enquiry';
 const initials = (n) => n.replace(/\b(M\/S|Pvt|Ltd|Limited|Private|&|and|Company|Co)\b\.?/gi, '').trim().split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const T = (v, d) => (v === undefined || v === null || v === '' ? d : v);
@@ -187,6 +195,7 @@ function layout({ key, title, description, urlPath, ogImage, body, preload, ld, 
   return `<!doctype html>
 <html lang="en-IN">
 <head>
+${gtmHead}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('juro-visited'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
@@ -221,13 +230,14 @@ ${preload || ''}
 ${jsonLd(ld || [])}
 </head>
 <body data-page="${key}">
+${gtmBody}
 <div class="loader" aria-hidden="true"><div class="loader-mark"><img src="${esc(LOGO)}" alt="" width="110" height="78"><p class="loader-tag">${taglineWords()}</p><span class="loader-bar"></span></div></div>
 ${header(key)}
 <main id="main">
 ${body}
 </main>
 ${footer()}
-<script>window.JURO=${JSON.stringify({ wa: waNum, company: S.companyName })};</script>
+<script>window.JURO=${JSON.stringify({ wa: waNum, company: S.companyName, sheet: String(S.enquirySheetUrl || '').trim() })};</script>
 <script src="/js/main.js?v=${VERSION}" defer></script>
 </body>
 </html>`;
